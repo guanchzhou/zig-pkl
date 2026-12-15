@@ -60,7 +60,7 @@ fn digestOf(bytes: []const u8) Digest {
 }
 
 const Manifest = struct {
-    entries: std.StringArrayHashMapUnmanaged(Digest) = .empty,
+    entries: std.array_hash_map.String(Digest) = .empty,
     text: ?[]u8 = null,
 
     fn deinit(self: *Manifest, allocator: std.mem.Allocator) void {
