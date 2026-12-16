@@ -213,7 +213,7 @@ const Module = struct {
     alias_decls: std.StringHashMapUnmanaged(DeclId) = .empty,
     taken: std.StringHashMapUnmanaged(void) = .empty,
     order: std.ArrayList(DeclId) = .empty,
-    imports: std.AutoArrayHashMapUnmanaged(usize, []const u8) = .empty,
+    imports: std.array_hash_map.Auto(usize, []const u8) = .empty,
     uses_self: bool = false,
 };
 
@@ -1380,7 +1380,7 @@ const Planner = struct {
 
     fn collectImports(self: *Planner) Error!void {
         for (self.modules.items, 0..) |*module, module_index| {
-            var referenced: std.AutoArrayHashMapUnmanaged(usize, void) = .empty;
+            var referenced: std.array_hash_map.Auto(usize, void) = .empty;
             var decl_ids: std.ArrayList(DeclId) = .empty;
             try decl_ids.append(self.a, module.decl);
             try decl_ids.appendSlice(self.a, module.order.items);
@@ -1409,12 +1409,12 @@ const Planner = struct {
     }
 
     /// Records the modules that `writeType` refers to for `item`.
-    fn noteRefs(self: *Planner, module_index: usize, owner: ?DeclId, by_value: bool, referenced: *std.AutoArrayHashMapUnmanaged(usize, void), item: *const Type) Error!void {
+    fn noteRefs(self: *Planner, module_index: usize, owner: ?DeclId, by_value: bool, referenced: *std.array_hash_map.Auto(usize, void), item: *const Type) Error!void {
         var visited = DeclSet{};
         return self.noteRefsVisited(module_index, owner, by_value, referenced, item, &visited);
     }
 
-    fn noteRefsVisited(self: *Planner, module_index: usize, owner: ?DeclId, by_value: bool, referenced: *std.AutoArrayHashMapUnmanaged(usize, void), item: *const Type, visited: *DeclSet) Error!void {
+    fn noteRefsVisited(self: *Planner, module_index: usize, owner: ?DeclId, by_value: bool, referenced: *std.array_hash_map.Auto(usize, void), item: *const Type, visited: *DeclSet) Error!void {
         switch (item.*) {
             .decl => |decl| {
                 const target = self.decls.items[decl];
@@ -1762,7 +1762,7 @@ const Planner = struct {
 
 const IndexNode = struct {
     file: ?[]const u8 = null,
-    children: std.StringArrayHashMapUnmanaged(*IndexNode) = .empty,
+    children: std.array_hash_map.String(*IndexNode) = .empty,
 
     fn insert(self: *IndexNode, a: Allocator, segments: []const []const u8, file: []const u8) error{OutOfMemory}!void {
         if (segments.len == 0) {

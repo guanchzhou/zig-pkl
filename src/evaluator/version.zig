@@ -71,7 +71,10 @@ pub fn queryArgv(allocator: std.mem.Allocator, io: std.Io, argv: []const []const
     child.stdout.?.close(io);
     child.stdout = null;
     const term = try child.wait(io);
-    if (!term.success()) return error.CommandFailed;
+    switch (term) {
+        .exited => |code| if (code != 0) return error.CommandFailed,
+        else => return error.CommandFailed,
+    }
     return parsed;
 }
 
