@@ -42,11 +42,6 @@ jobs:
             pkl_asset: pkl-linux-aarch64
             pkl_sha256: e60744e17d4ddc0257a35260998b5f98387b5d6a5e868317cccfbebe8d962ae3
             pkl_file: pkl
-          - runner: macos-26
-            name: macos-aarch64
-            pkl_asset: pkl-macos-aarch64
-            pkl_sha256: 466952f0b30c93dfa36393a5b3695159917ce4291e3c936a18a0a240cfbe98e9
-            pkl_file: pkl
           - runner: windows-2025
             name: windows-x86_64
             pkl_asset: pkl-windows-amd64.exe

@@ -11,7 +11,7 @@ Evaluation works with Pkl 0.25.3 and newer. CI runs the conformance suite, the i
 | Pkl | Status |
 | --- | --- |
 | 0.25.3, 0.26.3, 0.27.2, 0.28.2, 0.29.1, 0.30.2, 0.31.1 | tested on Linux x86_64 |
-| 0.32.2 | tested on Linux x86_64 and aarch64, macOS aarch64, and Windows x86_64 |
+| 0.32.2 | tested on Linux x86_64 and aarch64, and Windows x86_64 (macOS aarch64 and x86_64 are cross-compiled in CI) |
 
 Code generation needs Pkl 0.32.2. `zig_pkl.supported_pkl` is the newest release tested, and `zig_pkl.version.minimum_supported` the oldest.
 
